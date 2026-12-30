@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="KenaMall — your trusted online shopping destination in Kenya.">
+  <title>KenaMall | Shop Smart, Shop Easy</title>
+  <style>
+    :root{--navy:#172554;--blue:#2563eb;--orange:#f97316;--ink:#172033;--muted:#64748b;--bg:#f5f7fb}
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+    a{color:inherit;text-decoration:none}.top{background:var(--navy);color:#fff;text-align:center;padding:9px 16px;font-size:13px}
+    header{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #17255412}
+    .bar{max-width:1180px;margin:auto;padding:16px 20px;display:flex;align-items:center;gap:22px}
+    .logo{font-size:28px;font-weight:900;letter-spacing:-1px;color:var(--navy);white-space:nowrap}.logo span{color:var(--orange)}
+    .search{display:flex;flex:1;min-width:120px}.search input{width:100%;padding:13px 15px;border:1px solid #dbe2ee;border-radius:10px 0 0 10px;font-size:15px;outline:none}
+    .search button,.primary{border:0;background:var(--orange);color:white;font-weight:700;padding:0 20px;border-radius:0 10px 10px 0;cursor:pointer}
+    .cart{border:1px solid #dbe2ee;background:#fff;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}
+    nav{border-top:1px solid #eef1f6}.navinner{max-width:1180px;margin:auto;padding:11px 20px;display:flex;gap:24px;overflow:auto;white-space:nowrap;font-size:14px;font-weight:700;color:#475569}
+    main{max-width:1180px;margin:24px auto;padding:0 20px}
+    .hero{background:linear-gradient(115deg,#172554,#2563eb 68%,#38bdf8);border-radius:22px;padding:42px;color:#fff;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center;overflow:hidden}
+    .hero h1{font-size:clamp(32px,5vw,54px);line-height:1.05;margin:0 0 14px;letter-spacing:-1.8px}.hero p{font-size:17px;line-height:1.6;color:#e0eaff;max-width:540px}
+    .hero .primary{display:inline-block;border-radius:10px;padding:14px 20px;margin-top:10px}.hero-art{font-size:100px;text-align:center;filter:drop-shadow(0 14px 16px #0b1c4c66)}
+    .sectionhead{display:flex;align-items:end;justify-content:space-between;margin:30px 0 14px}.sectionhead h2{margin:0;font-size:23px}.sectionhead p{margin:5px 0 0;color:var(--muted);font-size:14px}
+    .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.category{background:#fff;border-radius:15px;padding:20px;text-align:center;border:1px solid #e8edf5;transition:.2s}.category:hover{transform:translateY(-4px);box-shadow:0 12px 25px #17255412}.category b{display:block;margin-top:9px}.emoji{font-size:35px}
+    .notice{background:#fff;border:1px dashed #cbd5e1;border-radius:16px;padding:25px;text-align:center;color:var(--muted);line-height:1.6}.notice strong{color:var(--ink)}
+    .ad{margin-top:24px;background:#fff5e9;border:1px solid #fed7aa;color:#9a3412;border-radius:13px;padding:15px;text-align:center;font-size:13px}
+    footer{margin-top:40px;background:var(--navy);color:#dbeafe;padding:30px 20px;text-align:center;font-size:13px}
+    .bubble{position:fixed;right:20px;bottom:20px;border:0;border-radius:50%;width:60px;height:60px;background:var(--orange);color:#fff;font-size:25px;box-shadow:0 8px 24px #17255444;cursor:pointer;z-index:8}
+    .chat{display:none;position:fixed;right:20px;bottom:92px;width:min(330px,calc(100vw - 40px));background:#fff;border-radius:16px;box-shadow:0 15px 45px #17255430;padding:17px;z-index:8}.chat.open{display:block}.chat p{font-size:14px;line-height:1.5;color:var(--muted)}
+    @media(max-width:650px){.bar{flex-wrap:wrap;gap:12px}.search{order:3;flex-basis:100%}.hero{grid-template-columns:1fr;padding:28px}.hero-art{display:none}.categories{grid-template-columns:repeat(2,1fr)}.navinner{gap:18px}}
+  </style>
+</head>
+<body>
+  <div class="top">Welcome to KenaMall — a Kenyan marketplace in the making 🇰🇪</div>
+  <header>
+    <div class="bar">
+      <a class="logo" href="#" aria-label="KenaMall home">Kena<span>Mall</span></a>
+      <form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="Search products and categories..." aria-label="Search"><button type="submit">Search</button></form>
+      <button class="cart" type="button" onclick="alert('Your shopping cart will be available when the store catalogue is connected.')">🛒 Cart</button>
+    </div>
+    <nav><div class="navinner"><a href="#categories">Categories</a><a href="#catalogue">Shop</a><a href="#how">How it works</a><a href="#support">Help & support</a></div></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div><h1>Shop smart.<br>Shop easy.</h1><p>Discover everyday products from Kenyan sellers, all in one convenient marketplace.</p><a class="primary" href="#categories">Explore categories</a></div>
+      <div class="hero-art" aria-hidden="true">🛍️</div>
+    </section>
+    <section id="categories">
+      <div class="sectionhead"><div><h2>Explore categories</h2><p>Find what you are looking for.</p></div></div>
+      <div class="categories">
+        <a class="category" href="#catalogue"><span class="emoji">📱</span><b>Phones & accessories</b></a>
+        <a class="category" href="#catalogue"><span class="emoji">🏠</span><b>Home & living</b></a>
+        <a class="category" href="#catalogue"><span class="emoji">👕</span><b>Fashion</b></a>
+        <a class="category" href="#catalogue"><span class="emoji">🎧</span><b>Electronics</b></a>
+      </div>
+    </section>
+    <section id="catalogue">
+      <div class="sectionhead"><div><h2>Products coming soon</h2><p>We are preparing verified seller listings.</p></div></div>
+      <div class="notice"><strong>Our catalogue is being prepared.</strong><br>We will publish products after checking the seller, actual stock, current price, product details and delivery arrangements. No sample products or invented prices are shown as available stock.</div>
+    </section>
+    <div class="ad">Sponsored placements will appear here after advertising partners are connected.</div>
+    <section id="how"><div class="sectionhead"><div><h2>Shopping made simple</h2><p>Our planned customer experience</p></div></div>
+      <div class="categories">
+        <div class="category"><span class="emoji">🔎</span><b>Discover</b><p>Browse verified products.</p></div>
+        <div class="category"><span class="emoji">🛒</span><b>Choose</b><p>Add items to your cart.</p></div>
+        <div class="category"><span class="emoji">📲</span><b>Pay securely</b><p>M-Pesa integration is planned.</p></div>
+        <div class="category"><span class="emoji">🚚</span><b>Track delivery</b><p>Follow your order to arrival.</p></div>
+      </div>
+    </section>
+    <section id="support"><div class="sectionhead"><div><h2>Need help?</h2><p>KenaMall customer assistance</p></div></div><div class="notice">Our shopping assistant preview can answer basic questions. Live customer support will be added before launch.</div></section>
+  </main>
+  <div class="chat" id="chat"><strong>KenaMall assistant</strong><p>Hello! Welcome to KenaMall. Our catalogue and checkout are being prepared. Please check back soon.</p></div>
+  <button class="bubble" id="bubble" aria-label="Open shopping assistant" title="Chat with KenaMall">💬</button>
+  <footer>© 2026 KenaMall. Your trusted online shopping destination.<br>Kenya</footer>
+  <script>
+    document.getElementById('bubble').addEventListener('click',()=>{document.getElementById('chat').classList.toggle('open');});
+    document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('searchInput').value.trim();if(q)alert('We will search for “'+q+'” when the verified product catalogue is connected.');});
+  </script>
+</body>
+</html>
