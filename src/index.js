@@ -24,6 +24,47 @@ export default {
           query += " ORDER BY p.created_at DESC LIMIT 100";
           const result = await env.DB.prepare(query).bind(...params).all();
           response = json({ products: result.results || [], count: (result.results || []).length });
+        } else if (url.pathname === "/api/orders" && request.method === "POST") {
+          const body = await request.json();
+          const full_name = clean(body.full_name, 120);
+          const phone = clean(body.phone, 20).replace(/[\\s-]/g, "");
+          const email = clean(body.email, 160).toLowerCase();
+          const county = clean(body.county, 80);
+          const delivery_address = clean(body.delivery_address, 240);
+          const items = Array.isArray(body.items) ? body.items.slice(0, 30) : [];
+          if (!full_name || (!/^\\+?254[17]\\d{8}$/.test(phone) && !/^0[17]\\d{8}$/.test(phone)) || !county || !delivery_address || !items.length) {
+            response = json({ error: "Enter your name, valid Kenyan phone, county, delivery address and at least one item." }, 400);
+          } else {
+            const quantities = new Map();
+            for (const item of items) {
+              const productId = clean(item.product_id, 80);
+              const qty = Number(item.quantity);
+              if (!productId || !Number.isInteger(qty) || qty < 1 || qty > 20) throw new Error("Invalid cart item");
+              quantities.set(productId, (quantities.get(productId) || 0) + qty);
+            }
+            const ids = [...quantities.keys()];
+            const placeholders = ids.map(() => "?").join(",");
+            const found = await env.DB.prepare("SELECT p.id,p.name,p.price_kes,p.stock_quantity,p.seller_id FROM products p JOIN sellers s ON s.id=p.seller_id WHERE p.id IN ("+placeholders+") AND p.status='approved' AND s.status='active'").bind(...ids).all();
+            const products = new Map((found.results || []).map(p => [p.id,p]));
+            let total = 0;
+            const orderItems = [];
+            for (const [productId, qty] of quantities) {
+              const p = products.get(productId);
+              if (!p || p.stock_quantity < qty) throw new Error("One or more products are no longer available in the requested quantity. Please refresh your cart.");
+              total += p.price_kes * qty;
+              orderItems.push({ product_id:p.id, seller_id:p.seller_id, product_name:p.name, unit_price_kes:p.price_kes, quantity:qty });
+            }
+            if (!Number.isSafeInteger(total) || total <= 0) throw new Error("Invalid order total");
+            const customerId = id(), orderId = id();
+            const statements = [
+              env.DB.prepare("INSERT INTO customers (id,full_name,phone,email) VALUES (?,?,?,?)").bind(customerId,full_name,phone,email || null),
+              env.DB.prepare("INSERT INTO orders (id,customer_id,total_kes,status,delivery_address,county) VALUES (?,?,?,'awaiting_payment',?,?)").bind(orderId,customerId,total,delivery_address,county),
+              ...orderItems.map(p => env.DB.prepare("INSERT INTO order_items (id,order_id,product_id,seller_id,product_name,unit_price_kes,quantity) VALUES (?,?,?,?,?,?,?)").bind(id(),orderId,p.product_id,p.seller_id,p.product_name,p.unit_price_kes,p.quantity)),
+              ...orderItems.map(p => env.DB.prepare("UPDATE products SET stock_quantity=stock_quantity-?, updated_at=datetime('now') WHERE id=? AND stock_quantity>=?").bind(p.quantity,p.product_id,p.quantity))
+            ];
+            await env.DB.batch(statements);
+            response = json({ ok:true, order_id:orderId, total_kes:total, payment_method:"cash_on_delivery", status:"awaiting_payment", message:"Order received. Pay the seller or delivery partner only when your order is delivered. M-Pesa checkout is not enabled yet." }, 201);
+          }
         } else if (url.pathname === "/api/seller-applications" && request.method === "POST") {
           const body = await request.json();
           const business_name = clean(body.business_name, 120);
