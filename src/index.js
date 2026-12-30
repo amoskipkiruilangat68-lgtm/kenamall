@@ -176,7 +176,32 @@ export default {
   }
 };
 
-function normalizeKenyanPhone(value) {\n  const raw = String(value ?? "").replace(/[\\s-]/g, "");\n  const digits = raw.startsWith("+") ? raw.slice(1) : raw;\n  if (/^0[17]\\d{8}$/.test(digits)) return "254" + digits.slice(1);\n  if (/^254[17]\\d{8}$/.test(digits)) return digits;\n  return "";\n}\nfunction mpesaConfigured(env) {\n  return Boolean(env.MPESA_CONSUMER_KEY && env.MPESA_CONSUMER_SECRET && env.MPESA_PASSKEY && env.MPESA_SHORTCODE && env.MPESA_ENV);\n}\nasync function initiateMpesaStk(env, { orderId, total, phone }) {\n  const base = env.MPESA_ENV === "production" ? "https://api.safaricom.co.ke" : "https://sandbox.safaricom.co.ke";\n  const basic = btoa(`${env.MPESA_CONSUMER_KEY}:${env.MPESA_CONSUMER_SECRET}`);\n  const tokenResponse = await fetch(`${base}/oauth/v1/generate?grant_type=client_credentials`, { headers:{ Authorization:`Basic ${basic}` } });\n  const tokenData = await tokenResponse.json();\n  if (!tokenResponse.ok || !tokenData.access_token) throw new Error("Could not authenticate with Safaricom Daraja. Check the server credentials.");\n  const timestamp = new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0,14);\n  const shortcode = String(env.MPESA_SHORTCODE);\n  const password = btoa(`${shortcode}${env.MPESA_PASSKEY}${timestamp}`);\n  const body = { BusinessShortCode:shortcode, Password:password, Timestamp:timestamp, TransactionType:"CustomerPayBillOnline", Amount:total, PartyA:phone, PartyB:shortcode, PhoneNumber:phone, CallBackURL:`https://kenamall.amoskipkiruilangat68.workers.dev/api/payments/mpesa/callback`, AccountReference:`KenaMall-${orderId.slice(0,8)}`, TransactionDesc:"KenaMall order payment" };\n  const pushResponse = await fetch(`${base}/mpesa/stkpush/v1/processrequest`, { method:"POST", headers:{ Authorization:`Bearer ${tokenData.access_token}`, "content-type":"application/json" }, body:JSON.stringify(body) });\n  const pushData = await pushResponse.json();\n  if (!pushResponse.ok) throw new Error(pushData.errorMessage || pushData.error || "Safaricom STK Push request failed");\n  return pushData;\n}\nfunction isAdmin(request, env) {
+function normalizeKenyanPhone(value) {
+  const raw = String(value ?? "").replace(/[\\s-]/g, "");
+  const digits = raw.startsWith("+") ? raw.slice(1) : raw;
+  if (/^0[17]\\d{8}$/.test(digits)) return "254" + digits.slice(1);
+  if (/^254[17]\\d{8}$/.test(digits)) return digits;
+  return "";
+}
+function mpesaConfigured(env) {
+  return Boolean(env.MPESA_CONSUMER_KEY && env.MPESA_CONSUMER_SECRET && env.MPESA_PASSKEY && env.MPESA_SHORTCODE && env.MPESA_ENV);
+}
+async function initiateMpesaStk(env, { orderId, total, phone }) {
+  const base = env.MPESA_ENV === "production" ? "https://api.safaricom.co.ke" : "https://sandbox.safaricom.co.ke";
+  const basic = btoa(`${env.MPESA_CONSUMER_KEY}:${env.MPESA_CONSUMER_SECRET}`);
+  const tokenResponse = await fetch(`${base}/oauth/v1/generate?grant_type=client_credentials`, { headers:{ Authorization:`Basic ${basic}` } });
+  const tokenData = await tokenResponse.json();
+  if (!tokenResponse.ok || !tokenData.access_token) throw new Error("Could not authenticate with Safaricom Daraja. Check the server credentials.");
+  const timestamp = new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0,14);
+  const shortcode = String(env.MPESA_SHORTCODE);
+  const password = btoa(`${shortcode}${env.MPESA_PASSKEY}${timestamp}`);
+  const body = { BusinessShortCode:shortcode, Password:password, Timestamp:timestamp, TransactionType:"CustomerPayBillOnline", Amount:total, PartyA:phone, PartyB:shortcode, PhoneNumber:phone, CallBackURL:`https://kenamall.amoskipkiruilangat68.workers.dev/api/payments/mpesa/callback`, AccountReference:`KenaMall-${orderId.slice(0,8)}`, TransactionDesc:"KenaMall order payment" };
+  const pushResponse = await fetch(`${base}/mpesa/stkpush/v1/processrequest`, { method:"POST", headers:{ Authorization:`Bearer ${tokenData.access_token}`, "content-type":"application/json" }, body:JSON.stringify(body) });
+  const pushData = await pushResponse.json();
+  if (!pushResponse.ok) throw new Error(pushData.errorMessage || pushData.error || "Safaricom STK Push request failed");
+  return pushData;
+}
+function isAdmin(request, env) {
   const expected = env.ADMIN_API_KEY;
   const supplied = request.headers.get("authorization") || "";
   return Boolean(expected && supplied === `Bearer ${expected}`);
