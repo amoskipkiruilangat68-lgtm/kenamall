@@ -1,80 +1,98 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="KenaMall — your trusted online shopping destination in Kenya.">
-  <title>KenaMall | Shop Smart, Shop Easy</title>
-  <style>
-    :root{--navy:#172554;--blue:#2563eb;--orange:#f97316;--ink:#172033;--muted:#64748b;--bg:#f5f7fb}
-    *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
-    a{color:inherit;text-decoration:none}.top{background:var(--navy);color:#fff;text-align:center;padding:9px 16px;font-size:13px}
-    header{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #17255412}
-    .bar{max-width:1180px;margin:auto;padding:16px 20px;display:flex;align-items:center;gap:22px}
-    .logo{font-size:28px;font-weight:900;letter-spacing:-1px;color:var(--navy);white-space:nowrap}.logo span{color:var(--orange)}
-    .search{display:flex;flex:1;min-width:120px}.search input{width:100%;padding:13px 15px;border:1px solid #dbe2ee;border-radius:10px 0 0 10px;font-size:15px;outline:none}
-    .search button,.primary{border:0;background:var(--orange);color:white;font-weight:700;padding:0 20px;border-radius:0 10px 10px 0;cursor:pointer}
-    .cart{border:1px solid #dbe2ee;background:#fff;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}
-    nav{border-top:1px solid #eef1f6}.navinner{max-width:1180px;margin:auto;padding:11px 20px;display:flex;gap:24px;overflow:auto;white-space:nowrap;font-size:14px;font-weight:700;color:#475569}
-    main{max-width:1180px;margin:24px auto;padding:0 20px}
-    .hero{background:linear-gradient(115deg,#172554,#2563eb 68%,#38bdf8);border-radius:22px;padding:42px;color:#fff;display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center;overflow:hidden}
-    .hero h1{font-size:clamp(32px,5vw,54px);line-height:1.05;margin:0 0 14px;letter-spacing:-1.8px}.hero p{font-size:17px;line-height:1.6;color:#e0eaff;max-width:540px}
-    .hero .primary{display:inline-block;border-radius:10px;padding:14px 20px;margin-top:10px}.hero-art{font-size:100px;text-align:center;filter:drop-shadow(0 14px 16px #0b1c4c66)}
-    .sectionhead{display:flex;align-items:end;justify-content:space-between;margin:30px 0 14px}.sectionhead h2{margin:0;font-size:23px}.sectionhead p{margin:5px 0 0;color:var(--muted);font-size:14px}
-    .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.category{background:#fff;border-radius:15px;padding:20px;text-align:center;border:1px solid #e8edf5;transition:.2s}.category:hover{transform:translateY(-4px);box-shadow:0 12px 25px #17255412}.category b{display:block;margin-top:9px}.emoji{font-size:35px}
-    .notice{background:#fff;border:1px dashed #cbd5e1;border-radius:16px;padding:25px;text-align:center;color:var(--muted);line-height:1.6}.notice strong{color:var(--ink)}
-    .ad{margin-top:24px;background:#fff5e9;border:1px solid #fed7aa;color:#9a3412;border-radius:13px;padding:15px;text-align:center;font-size:13px}
-    footer{margin-top:40px;background:var(--navy);color:#dbeafe;padding:30px 20px;text-align:center;font-size:13px}
-    .bubble{position:fixed;right:20px;bottom:20px;border:0;border-radius:50%;width:60px;height:60px;background:var(--orange);color:#fff;font-size:25px;box-shadow:0 8px 24px #17255444;cursor:pointer;z-index:8}
-    .chat{display:none;position:fixed;right:20px;bottom:92px;width:min(330px,calc(100vw - 40px));background:#fff;border-radius:16px;box-shadow:0 15px 45px #17255430;padding:17px;z-index:8}.chat.open{display:block}.chat p{font-size:14px;line-height:1.5;color:var(--muted)}
-    @media(max-width:650px){.bar{flex-wrap:wrap;gap:12px}.search{order:3;flex-basis:100%}.hero{grid-template-columns:1fr;padding:28px}.hero-art{display:none}.categories{grid-template-columns:repeat(2,1fr)}.navinner{gap:18px}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="KenaMall Kenya — discover everyday shopping categories and compare current Kenyan retail prices.">
+<title>KenaMall Kenya | Shop Smart, Shop Easy</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--orange:#f97316;--ink:#172033;--muted:#64748b;--bg:#f4f6fa;--line:#e6eaf1;--green:#07834b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}a{text-decoration:none;color:inherit}button,input{font:inherit}
+.promo{background:var(--navy);color:#fff;text-align:center;padding:9px 12px;font-size:13px}
+header{position:sticky;top:0;z-index:10;background:white;box-shadow:0 2px 12px #17255412}
+.head{max-width:1240px;margin:auto;padding:14px 18px;display:flex;align-items:center;gap:20px}
+.logo{font-weight:900;font-size:29px;letter-spacing:-1.5px;color:var(--navy);white-space:nowrap}.logo span{color:var(--orange)}
+.search{display:flex;flex:1;min-width:140px}.search input{width:100%;padding:13px;border:2px solid var(--orange);border-right:0;border-radius:9px 0 0 9px;outline:0}.search button{background:var(--orange);border:0;color:white;padding:0 22px;font-weight:bold;border-radius:0 9px 9px 0;cursor:pointer}
+.cart{border:1px solid var(--line);background:#fff;border-radius:9px;padding:11px 14px;font-weight:bold;white-space:nowrap}
+nav{border-top:1px solid var(--line)}.nav{max-width:1240px;margin:auto;padding:11px 18px;display:flex;gap:25px;overflow:auto;white-space:nowrap;font-size:14px;font-weight:bold;color:#475569}
+main{max-width:1240px;margin:20px auto;padding:0 18px}
+.hero{border-radius:18px;background:linear-gradient(110deg,#152451,#2563eb 72%,#53b6e8);color:#fff;padding:35px 38px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.06;margin:0 0 12px}.hero p{max-width:580px;color:#e5edff;line-height:1.55;margin:0 0 18px}.hero .cta{display:inline-block;background:var(--orange);padding:12px 18px;border-radius:8px;font-weight:bold}.hero .art{font-size:90px}
+.trust{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 23px}.trust span{background:#fff;border:1px solid var(--line);border-radius:30px;padding:8px 12px;color:#475569;font-size:12px}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 0 13px}.section-title h2{font-size:22px;margin:0}.section-title p{font-size:13px;color:var(--muted);margin:5px 0 0}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:11px}.cat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 8px;text-align:center;transition:.18s}.cat:hover{transform:translateY(-3px);box-shadow:0 8px 20px #17255412}.cat .ico{font-size:31px;display:block;margin-bottom:8px}.cat b{font-size:13px}
+.dealbar{margin:25px 0 14px;background:linear-gradient(90deg,#f97316,#ea580c);color:#fff;padding:14px 17px;border-radius:11px;display:flex;align-items:center;justify-content:space-between;gap:12px}.dealbar strong{font-size:19px}.dealbar small{opacity:.9}
+.notice{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:13px 15px;color:#854d0e;font-size:13px;line-height:1.5;margin-bottom:13px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0}.toolbar label{font-size:13px;color:var(--muted)}select{border:1px solid var(--line);border-radius:8px;padding:9px;background:white}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.product{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:.18s}.product:hover{box-shadow:0 9px 22px #17255414;transform:translateY(-2px)}
+.product-visual{height:135px;background:linear-gradient(135deg,#f1f5f9,#e7efff);display:grid;place-items:center;font-size:58px;position:relative}.tag{position:absolute;top:9px;left:9px;background:#e0f2fe;color:#075985;border-radius:4px;padding:4px 6px;font-size:10px;font-weight:bold}
+.pbody{padding:12px;display:flex;flex-direction:column;flex:1}.pname{font-size:13px;line-height:1.4;min-height:37px}.price{font-size:18px;color:#111827;font-weight:800;margin:9px 0 3px}.source{font-size:11px;color:var(--muted);margin-bottom:11px}.view{display:block;text-align:center;background:var(--navy);color:#fff;border-radius:7px;padding:9px 7px;font-size:12px;font-weight:bold;margin-top:auto}.view:hover{background:var(--blue)}
+.empty{display:none;background:#fff;padding:25px;text-align:center;border:1px solid var(--line);border-radius:10px;color:var(--muted)}
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.info{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}.info .ico{font-size:27px}.info b{display:block;margin:7px 0}.info p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+.ad{margin:24px 0;background:#fff;border:1px dashed #cbd5e1;padding:18px;text-align:center;color:var(--muted);font-size:13px;border-radius:10px}
+footer{margin-top:35px;background:var(--navy);color:#dbeafe;padding:30px 18px;text-align:center;font-size:13px;line-height:1.8}
+@media(max-width:850px){.cats{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(3,1fr)}.info-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.head{flex-wrap:wrap;gap:10px}.search{order:3;flex-basis:100%}.logo{font-size:26px}.hero{padding:25px}.hero .art{font-size:55px}.cats{grid-template-columns:repeat(3,1fr);gap:7px}.cat{padding:12px 4px}.cat b{font-size:11px}.products{grid-template-columns:repeat(2,1fr);gap:9px}.product-visual{height:110px;font-size:48px}.pbody{padding:9px}.pname{font-size:12px}.price{font-size:16px}.info-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
 </head>
 <body>
-  <div class="top">Welcome to KenaMall — a Kenyan marketplace in the making 🇰🇪</div>
-  <header>
-    <div class="bar">
-      <a class="logo" href="#" aria-label="KenaMall home">Kena<span>Mall</span></a>
-      <form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="Search products and categories..." aria-label="Search"><button type="submit">Search</button></form>
-      <button class="cart" type="button" onclick="alert('Your shopping cart will be available when the store catalogue is connected.')">🛒 Cart</button>
-    </div>
-    <nav><div class="navinner"><a href="#categories">Categories</a><a href="#catalogue">Shop</a><a href="#how">How it works</a><a href="#support">Help & support</a></div></nav>
-  </header>
-  <main>
-    <section class="hero">
-      <div><h1>Shop smart.<br>Shop easy.</h1><p>Discover everyday products from Kenyan sellers, all in one convenient marketplace.</p><a class="primary" href="#categories">Explore categories</a></div>
-      <div class="hero-art" aria-hidden="true">🛍️</div>
-    </section>
-    <section id="categories">
-      <div class="sectionhead"><div><h2>Explore categories</h2><p>Find what you are looking for.</p></div></div>
-      <div class="categories">
-        <a class="category" href="#catalogue"><span class="emoji">📱</span><b>Phones & accessories</b></a>
-        <a class="category" href="#catalogue"><span class="emoji">🏠</span><b>Home & living</b></a>
-        <a class="category" href="#catalogue"><span class="emoji">👕</span><b>Fashion</b></a>
-        <a class="category" href="#catalogue"><span class="emoji">🎧</span><b>Electronics</b></a>
-      </div>
-    </section>
-    <section id="catalogue">
-      <div class="sectionhead"><div><h2>Products coming soon</h2><p>We are preparing verified seller listings.</p></div></div>
-      <div class="notice"><strong>Our catalogue is being prepared.</strong><br>We will publish products after checking the seller, actual stock, current price, product details and delivery arrangements. No sample products or invented prices are shown as available stock.</div>
-    </section>
-    <div class="ad">Sponsored placements will appear here after advertising partners are connected.</div>
-    <section id="how"><div class="sectionhead"><div><h2>Shopping made simple</h2><p>Our planned customer experience</p></div></div>
-      <div class="categories">
-        <div class="category"><span class="emoji">🔎</span><b>Discover</b><p>Browse verified products.</p></div>
-        <div class="category"><span class="emoji">🛒</span><b>Choose</b><p>Add items to your cart.</p></div>
-        <div class="category"><span class="emoji">📲</span><b>Pay securely</b><p>M-Pesa integration is planned.</p></div>
-        <div class="category"><span class="emoji">🚚</span><b>Track delivery</b><p>Follow your order to arrival.</p></div>
-      </div>
-    </section>
-    <section id="support"><div class="sectionhead"><div><h2>Need help?</h2><p>KenaMall customer assistance</p></div></div><div class="notice">Our shopping assistant preview can answer basic questions. Live customer support will be added before launch.</div></section>
-  </main>
-  <div class="chat" id="chat"><strong>KenaMall assistant</strong><p>Hello! Welcome to KenaMall. Our catalogue and checkout are being prepared. Please check back soon.</p></div>
-  <button class="bubble" id="bubble" aria-label="Open shopping assistant" title="Chat with KenaMall">💬</button>
-  <footer>© 2026 KenaMall. Your trusted online shopping destination.<br>Kenya</footer>
-  <script>
-    document.getElementById('bubble').addEventListener('click',()=>{document.getElementById('chat').classList.toggle('open');});
-    document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('searchInput').value.trim();if(q)alert('We will search for “'+q+'” when the verified product catalogue is connected.');});
-  </script>
-</body>
-</html>
+<div class="promo">🇰🇪 KenaMall — shopping made simple for Kenya</div>
+<header><div class="head">
+<a class="logo" href="#">Kena<span>Mall</span></a>
+<form class="search" id="searchForm"><input id="q" type="search" placeholder="Search kettles, phones, fashion, beauty..." aria-label="Search products"><button>Search</button></form>
+<a class="cart" href="#market-prices">🛒 Explore deals</a>
+</div><nav><div class="nav"><a href="#categories">All categories</a><a href="#market-prices">Popular items</a><a href="#market-prices">Home & Kitchen</a><a href="#market-prices">Phone accessories</a><a href="#how">How KenaMall works</a><a href="#support">Help</a></div></nav></header>
+<main>
+<section class="hero"><div><h1>Everything you need.<br>All in one Mall.</h1><p>Discover popular shopping categories and compare Kenyan retail prices. KenaMall is building a trusted marketplace for customers and local sellers.</p><a class="cta" href="#categories">Start exploring →</a></div><div class="art" aria-hidden="true">🛍️📦</div></section>
+<div class="trust"><span>🇰🇪 Kenyan Shilling prices</span><span>🔎 Compare before buying</span><span>🤝 Seller verification in progress</span></div>
+<section id="categories"><div class="section-title"><div><h2>Shop by category</h2><p>Browse the departments Kenyan shoppers look for.</p></div></div>
+<div class="cats">
+<a class="cat" href="#market-prices" data-cat="phones"><span class="ico">📱</span><b>Phones & Tablets</b></a>
+<a class="cat" href="#market-prices" data-cat="accessories"><span class="ico">🎧</span><b>Phone Accessories</b></a>
+<a class="cat" href="#market-prices" data-cat="electronics"><span class="ico">📺</span><b>Electronics & Audio</b></a>
+<a class="cat" href="#market-prices" data-cat="home"><span class="ico">🏠</span><b>Home & Living</b></a>
+<a class="cat" href="#market-prices" data-cat="kitchen"><span class="ico">🍳</span><b>Kitchen Appliances</b></a>
+<a class="cat" href="#market-prices" data-cat="beauty"><span class="ico">🧴</span><b>Beauty & Personal Care</b></a>
+<a class="cat" href="#market-prices" data-cat="fashion"><span class="ico">👟</span><b>Fashion & Shoes</b></a>
+<a class="cat" href="#market-prices" data-cat="baby"><span class="ico">🧸</span><b>Baby & Kids</b></a>
+<a class="cat" href="#market-prices" data-cat="sports"><span class="ico">⚽</span><b>Sports & Fitness</b></a>
+<a class="cat" href="#market-prices" data-cat="automotive"><span class="ico">🚗</span><b>Automotive</b></a>
+<a class="cat" href="#market-prices" data-cat="computers"><span class="ico">💻</span><b>Computers</b></a>
+<a class="cat" href="#market-prices" data-cat="groceries"><span class="ico">🛒</span><b>Daily Essentials</b></a>
+</div></section>
+<section id="market-prices"><div class="dealbar"><div><strong>Popular picks & price guide</strong><br><small>Retail price examples in Kenya</small></div><span>🇰🇪 KSh</span></div>
+<div class="notice"><strong>Important price & stock notice:</strong> These are current retail reference examples observed on Jumia Kenya, not products stocked or sold by KenaMall. Prices and availability can change. Tap “Check retailer” to verify the live listing. KenaMall seller listings will appear here after we confirm supplier permission, stock, price, warranty and delivery.</div>
+<div class="toolbar"><label id="count">Showing popular price references</label><select id="sort" aria-label="Sort products"><option value="default">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
+<div class="products" id="products">
+<article class="product" data-name="electric kettle stainless steel 2 litre ailyons" data-price="470" data-cat="kitchen home"><div class="product-visual"><span class="tag">Kitchen</span>🫖</div><div class="pbody"><div class="pname">AILYONS 2L Stainless Steel Electric Kettle</div><div class="price">KSh 470</div><div class="source">Jumia Kenya retail reference</div><a class="view" href="https://www.jumia.co.ke/home-office/" target="_blank" rel="noopener">Check retailer ↗</a></div></article>
+<article class="product" data-name="sonar stainless steel electric kettle 1.8 litre" data-price="429" data-cat="kitchen home"><div class="product-visual"><span class="tag">Home deal</span>☕</div><div class="pbody"><div class="pname">Sonar Stainless Steel 1.8L Electric Kettle</div><div class="price">KSh 429</div><div class="source">Jumia Kenya retail reference</div><a class="view" href="https://www.jumia.co.ke/home-office/" target="_blank" rel="noopener">Check retailer ↗</a></div></article>
+<article class="product" data-name="nivea uv sunscreen face shine control spf 50 beauty skincare" data-price="829" data-cat="beauty"><div class="product-visual"><span class="tag">Beauty</span>🧴</div><div class="pbody"><div class="pname">NIVEA UV Sunscreen Face Shine Control SPF 50, 40ml</div><div class="price">KSh 829</div><div class="source">Jumia Kenya retail reference</div><a class="view" href="https://www.jumia.co.ke/health-beauty/" target="_blank" rel="noopener">Check retailer ↗</a></div></article>
+<article class="product" data-name="ailyons blender grinder 1.6 litre kitchen appliance" data-price="1390" data-cat="kitchen home"><div class="product-visual"><span class="tag">Kitchen</span>🥤</div><div class="pbody"><div class="pname">AILYONS 2-in-1 Blender & Grinder, 1.6L</div><div class="price">KSh 1,390</div><div class="source">Jumia Kenya retail reference</div><a class="view" href="https://www.jumia.co.ke/home-office/" target="_blank" rel="noopener">Check retailer ↗</a></div></article>
+<article class="product" data-name="richripple pro3 bluetooth wireless earbuds earphones" data-price="389" data-cat="accessories electronics"><div class="product-visual"><span class="tag">Audio</span>🎧</div><div class="pbody"><div class="pname">RichRipple Pro3 Wireless Bluetooth Earphones</div><div class="price">KSh 389</div><div class="source">Jumia Kenya retail reference</div><a class="view" href="https://www.jumia.co.ke/electronics/" target="_blank" rel="noopener">Check retailer ↗</a></div></article>
+<article class="product" data-name="besundy 10000mah power bank fast charge" data-price="749" data-cat="accessories electronics"><div class="product-visual"><span class="tag">Mobile accessory</span>🔋</div><div class="pbody"><div class="pname">Besundy 10,000mAh Power Bank, 22.5W</div><div class="price">KSh 749</div><div class="source">Jumia Kenya retail reference</div><a class="view" href="https://www.jumia.co.ke/mobile-accessories/" target="_blank" rel="noopener">Check retailer ↗</a></div></article>
+<article class="product" data-name="smart watch android ios touch screen wearable" data-price="649" data-cat="accessories electronics"><div class="product-visual"><span class="tag">Wearables</span>⌚</div><div class="pbody"><div class="pname">2.2-inch Full Touch Screen Smart Watch</div><div class="price">KSh 649</div><div class="source">Jumia Kenya retail reference</div><a class="view" href="https://www.jumia.co.ke/electronics/" target="_blank" rel="noopener">Check retailer ↗</a></div></article>
+<article class="product" data-name="multifunctional telescopic mop cleaning home" data-price="850" data-cat="home"><div class="product-visual"><span class="tag">Home essential</span>🧹</div><div class="pbody"><div class="pname">Multifunctional Telescopic Chenille Mop</div><div class="price">KSh 850</div><div class="source">Jumia Kenya retail reference</div><a class="view" href="https://www.jumia.co.ke/home-office/" target="_blank" rel="noopener">Check retailer ↗</a></div></article>
+<article class="product" data-name="soft cotton checked mens boxers fashion clothing" data-price="489" data-cat="fashion"><div class="product-visual"><span class="tag">Fashion</span>👕</div><div class="pbody"><div class="pname">6-Piece Soft Cotton Checked Men's Boxers</div><div class="price">KSh 489</div><div class="source">Jumia Kenya retail reference</div><a class="view" href="https://www.jumia.co.ke/fashion/" target="_blank" rel="noopener">Check retailer ↗</a></div></article>
+<article class="product" data-name="flexible rotating phone holder stand" data-price="650" data-cat="accessories"><div class="product-visual"><span class="tag">Mobile accessory</span>📱</div><div class="pbody"><div class="pname">Flexible Extendable Rotating Phone Holder</div><div class="price">KSh 650</div><div class="source">Jumia Kenya retail reference</div><a class="view" href="https://www.jumia.co.ke/mobile-accessories/" target="_blank" rel="noopener">Check retailer ↗</a></div></article>
+<article class="product" data-name="rashnik blender grinder 1.5 litre kitchen" data-price="1320" data-cat="kitchen home"><div class="product-visual"><span class="tag">Kitchen</span>🍹</div><div class="pbody"><div class="pname">Rashnik 2-in-1 Blender & Grinder, 1.5L</div><div class="price">KSh 1,320</div><div class="source">Jumia Kenya retail reference</div><a class="view" href="https://www.jumia.co.ke/home-office/" target="_blank" rel="noopener">Check retailer ↗</a></div></article>
+<article class="product" data-name="sundabest vacuum flask 2 litre home kitchen" data-price="820" data-cat="home kitchen"><div class="product-visual"><span class="tag">Home essential</span>🧉</div><div class="pbody"><div class="pname">Sundabest 2L Vacuum Flask</div><div class="price">KSh 820</div><div class="source">Jumia Kenya retail reference</div><a class="view" href="https://www.jumia.co.ke/home-office/" target="_blank" rel="noopener">Check retailer ↗</a></div></article>
+</div><div class="empty" id="empty">No matching items found. Try another search.</div></section>
+<div class="ad">Sponsored advertising space — KenaMall will display paid adverts after advertising partners are officially connected.</div>
+<section id="how"><div class="section-title"><div><h2>How shopping on KenaMall will work</h2><p>Our marketplace features being built.</p></div></div><div class="info-grid">
+<div class="info"><span class="ico">🔎</span><b>Discover</b><p>Find products from approved Kenyan sellers.</p></div>
+<div class="info"><span class="ico">🛒</span><b>Choose</b><p>Compare offers and add products to your cart.</p></div>
+<div class="info"><span class="ico">📲</span><b>Pay securely</b><p>M-Pesa checkout will be enabled after payment verification is configured.</p></div>
+<div class="info"><span class="ico">🚚</span><b>Track delivery</b><p>Follow confirmed orders with seller and courier updates.</p></div>
+</div></section>
+<section id="support"><div class="section-title"><div><h2>Help & support</h2><p>We are preparing customer support for KenaMall shoppers.</p></div></div><div class="notice">For now, use the retailer links to confirm product details and availability. KenaMall is not yet accepting payments or orders.</div></section>
+</main>
+<footer><strong>KenaMall 🇰🇪</strong><br>Your trusted online shopping destination.<br>Retail reference prices are not KenaMall offers. Verify seller, stock, price, warranty and delivery before purchase.<br>© 2026 KenaMall Kenya</footer>
+<script>
+const cards=[...document.querySelectorAll('.product')],q=document.getElementById('q'),empty=document.getElementById('empty'),count=document.getElementById('count');
+let category='';
+function filter(){const term=q.value.toLowerCase().trim();let shown=0;cards.forEach(c=>{const ok=c.dataset.name.includes(term)&&(!category||c.dataset.cat.split(' ').includes(category));c.style.display=ok?'flex':'none';if(ok)shown++});empty.style.display=shown?'none':'block';count.textContent='Showing '+shown+' retail price references';}
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();filter();document.getElementById('market-prices').scrollIntoView({behavior:'smooth'});});
+document.querySelectorAll('.cat[data-cat]').forEach(a=>a.addEventListener('click',()=>{category=a.dataset.cat;filter();}));
+document.getElementById('sort').addEventListener('change',e=>{const sorted=[...cards].sort((a,b)=>e.target.value==='low'?+a.dataset.price-+b.dataset.price:e.target.value==='high'?+b.dataset.price-+a.dataset.price:0);const grid=document.getElementById('products');sorted.forEach(c=>grid.appendChild(c));});
+q.addEventListener('input',filter);
+</script>
+</body></html>
