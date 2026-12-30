@@ -58,7 +58,7 @@ export default {
             const customerId = id(), orderId = id();
             const statements = [
               env.DB.prepare("INSERT INTO customers (id,full_name,phone,email) VALUES (?,?,?,?)").bind(customerId,full_name,phone,email || null),
-              env.DB.prepare("INSERT INTO orders (id,customer_id,total_kes,status,delivery_address,county) VALUES (?,?,?,'awaiting_payment',?,?)").bind(orderId,customerId,total,delivery_address,county),
+              env.DB.prepare("INSERT INTO orders (id,customer_id,total_kes,status,delivery_address,county) VALUES (?,?,?,'processing',?,?)").bind(orderId,customerId,total,delivery_address,county),
               ...orderItems.map(p => env.DB.prepare("INSERT INTO order_items (id,order_id,product_id,seller_id,product_name,unit_price_kes,quantity) VALUES (?,?,?,?,?,?,?)").bind(id(),orderId,p.product_id,p.seller_id,p.product_name,p.unit_price_kes,p.quantity)),
               ...orderItems.map(p => env.DB.prepare("UPDATE products SET stock_quantity=stock_quantity-?, updated_at=datetime('now') WHERE id=? AND stock_quantity>=?").bind(p.quantity,p.product_id,p.quantity))
             ];
@@ -109,7 +109,8 @@ export default {
         }
       } catch (error) {
         console.error("KenaMall API error", error);
-        response = json({ error: "Service temporarily unavailable. Please try again." }, 500);
+        const clientError = /no longer available|invalid cart item|invalid order total/i.test(String(error?.message || ""));
+        response = json({ error: clientError ? String(error.message) : "Service temporarily unavailable. Please try again." }, clientError ? 400 : 500);
       }
       const headers = new Headers(response.headers);
       for (const [key, value] of Object.entries(corsHeaders())) headers.set(key, value);
