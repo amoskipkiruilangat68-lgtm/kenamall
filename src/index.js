@@ -177,10 +177,10 @@ export default {
 };
 
 function normalizeKenyanPhone(value) {
-  const raw = String(value ?? "").replace(/[\\s-]/g, "");
+  const raw = String(value ?? "").replace(/[\s-]/g, "");
   const digits = raw.startsWith("+") ? raw.slice(1) : raw;
-  if (/^0[17]\\d{8}$/.test(digits)) return "254" + digits.slice(1);
-  if (/^254[17]\\d{8}$/.test(digits)) return digits;
+  if (/^0[17]\d{8}$/.test(digits)) return "254" + digits.slice(1);
+  if (/^254[17]\d{8}$/.test(digits)) return digits;
   return "";
 }
 function mpesaConfigured(env) {
