@@ -81,7 +81,7 @@ export default {
               throw paymentError;
             }
           }
-        } else if (url.pathname === "/api/payments/mpesa/callback" && request.method === "POST") {
+        } else if (url.pathname === "/api/payments/callback" && request.method === "POST") {
           const payload = await request.json();
           const callback = payload?.Body?.stkCallback;
           if (callback?.CheckoutRequestID) {
@@ -195,7 +195,7 @@ async function initiateMpesaStk(env, { orderId, total, phone }) {
   const timestamp = new Date().toISOString().replace(/[-:TZ.]/g, "").slice(0,14);
   const shortcode = String(env.MPESA_SHORTCODE);
   const password = btoa(`${shortcode}${env.MPESA_PASSKEY}${timestamp}`);
-  const body = { BusinessShortCode:shortcode, Password:password, Timestamp:timestamp, TransactionType:"CustomerPayBillOnline", Amount:total, PartyA:phone, PartyB:shortcode, PhoneNumber:phone, CallBackURL:`https://kenamall.amoskipkiruilangat68.workers.dev/api/payments/mpesa/callback`, AccountReference:`KenaMall-${orderId.slice(0,8)}`, TransactionDesc:"KenaMall order payment" };
+  const body = { BusinessShortCode:shortcode, Password:password, Timestamp:timestamp, TransactionType:"CustomerPayBillOnline", Amount:total, PartyA:phone, PartyB:shortcode, PhoneNumber:phone, CallBackURL:`https://kenamall.amoskipkiruilangat68.workers.dev/api/payments/callback`, AccountReference:`KenaMall-${orderId.slice(0,8)}`, TransactionDesc:"KenaMall order payment" };
   const pushResponse = await fetch(`${base}/mpesa/stkpush/v1/processrequest`, { method:"POST", headers:{ Authorization:`Bearer ${tokenData.access_token}`, "content-type":"application/json" }, body:JSON.stringify(body) });
   const pushData = await pushResponse.json();
   if (!pushResponse.ok) throw new Error(pushData.errorMessage || pushData.error || "Safaricom STK Push request failed");
